@@ -1,0 +1,34 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="My" GeneratedClassName="MySettings" UseMySettingsClassName="true">
+  <Profiles />
+  <Settings>
+    <Setting Name="ServerHost" Type="System.String" Scope="User">
+      <Value Profile="(Default)">sa</Value>
+    </Setting>
+    <Setting Name="ServerPassword" Type="System.String" Scope="User">
+      <Value Profile="(Default)">qwerty1234</Value>
+    </Setting>
+    <Setting Name="CreateDbPayroll" Type="System.String" Scope="User">
+      <Value Profile="(Default)">IF NOT EXISTS (SELECT name FROM sys.databases WHERE name = 'WSConnectDB') 
+BEGIN CREATE DATABASE PAYROLL; 
+END;</Value>
+    </Setting>
+    <Setting Name="CreateTblEmployee" Type="System.String" Scope="User">
+      <Value Profile="(Default)">IF NOT EXISTS (SELECT name FROM sys.tables WHERE name = 'TblEmployee')
+BEGIN
+CREATE TABLE [dbo].[TblEmployee](
+	[Id] [nchar](10) NULL,
+	[FirstName] [varchar](50) NULL,
+	[MiddleName] [varchar](50) NULL,
+	[LastName] [varchar](50) NULL,
+	[Type] [varchar](50) NULL,
+	[SSS] [varchar](50) NULL,
+	[PagIbig] [varchar](50) NULL,
+	[PhilHealth] [varchar](50) NULL,
+	[DateHired] [varchar](50) NULL,
+	[Status] [varchar](50) NULL
+) ON [PRIMARY]
+END;</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
